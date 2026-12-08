@@ -5,10 +5,7 @@
   <div class="progs">
     @forelse($programs as $p)
     <article class="prog-card">
-      <a class="prog-thumb" href="{{ route('program.show', $p->slug) }}" tabindex="-1" aria-hidden="true">
-        @if($p->poster)<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($p->poster) }}"{!! \App\Support\Img::attrs($p->poster, '120px') !!} alt="" width="480" height="600" loading="lazy" decoding="async">
-        @else<span class="prog-ph">@include('site.partials.icon',['name'=>$p->icon(),'size'=>40])</span>@endif
-      </a>
+        <span class="prog-ic" data-cat="{{ $p->category }}" aria-hidden="true">@include('site.partials.icon',['name'=>$p->icon(),'size'=>24])</span>
       <div class="prog-body">
         <p class="prog-cat">@include('site.partials.icon',['name'=>$p->icon(),'size'=>16]) {{ $p->categoryLabel() }}@if($w = $p->whenLabel($today))<span class="prog-when">{{ $w }}</span>@endif</p>
         <h2><a href="{{ route('program.show', $p->slug) }}">{{ $p->title }}</a></h2>

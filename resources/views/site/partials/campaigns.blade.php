@@ -3,7 +3,6 @@
   @foreach($campaigns as $c)
   @php $acc = $c->liveAccount(); @endphp
   <article class="camp card" aria-labelledby="camp-{{ $c->id }}">
-    @if($c->poster)<a class="camp-poster" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($c->poster) }}" target="_blank" rel="noopener"><img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($c->poster) }}"{!! \App\Support\Img::attrs($c->poster, '120px') !!} alt="{{ $c->poster_alt ?: 'Poster '.$c->title }}" width="480" height="600" loading="lazy" decoding="async"></a>@endif
     <div class="camp-body">
       @if($c->kind === 'ramadhan')
         @php $days = $c->daysToRamadhan($today); @endphp
@@ -36,7 +35,7 @@
           <span>Rekening kampanye ini sedang diverifikasi pengurus. Untuk sementara, tanyakan ke <a href="{{ route('kontak') }}">sekretariat</a>.</span>
         @endif
       </div>
-      <p class="src-note">@if($c->data_date)Angka per {{ $c->data_date->translatedFormat('j F Y') }}. @endif{{ $c->source }}</p>
+      <p class="src-note">@if($c->data_date)Angka per {{ $c->data_date->translatedFormat('j F Y') }}. @endif{{ $c->source }}@if($c->poster) <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($c->poster) }}" target="_blank" rel="noopener">Lihat poster</a>@endif</p>
     </div>
   </article>
   @endforeach

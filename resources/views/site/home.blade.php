@@ -60,23 +60,13 @@
     </div>
   </section>
 
-  @if($campaigns->isNotEmpty())
-  <section class="sec" aria-labelledby="camp-h">
-    <div class="sec-h"><div><h2 id="camp-h">Kampanye donasi</h2></div><a class="link-arrow" href="{{ route('infak') }}">Cara berinfak @include('site.partials.icon',['name'=>'arrow','size'=>16])</a></div>
-    @include('site.partials.campaigns')
-  </section>
-  @endif
-
   @if($programs->isNotEmpty())
   <section class="sec" aria-labelledby="prog-h">
-    <div class="sec-h"><div><h2 id="prog-h">Ikut berbuat baik setiap pekan</h2></div><a class="link-arrow" href="{{ route('program') }}">Semua program @include('site.partials.icon',['name'=>'arrow','size'=>16])</a></div>
+    <div class="sec-h"><div><h2 id="prog-h">Program pekan ini</h2></div><a class="link-arrow" href="{{ route('program') }}">Semua program @include('site.partials.icon',['name'=>'arrow','size'=>16])</a></div>
     <div class="progs">
       @foreach($programs as $p)
       <article class="prog-card">
-        <a class="prog-thumb" href="{{ route('program.show', $p->slug) }}" tabindex="-1" aria-hidden="true">
-          @if($p->poster)<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($p->poster) }}"{!! \App\Support\Img::attrs($p->poster, '120px') !!} alt="" width="480" height="600" loading="lazy" decoding="async">
-          @else<span class="prog-ph">@include('site.partials.icon',['name'=>$p->icon(),'size'=>40])</span>@endif
-        </a>
+        <span class="prog-ic" data-cat="{{ $p->category }}" aria-hidden="true">@include('site.partials.icon',['name'=>$p->icon(),'size'=>24])</span>
         <div class="prog-body">
           <p class="prog-cat">@include('site.partials.icon',['name'=>$p->icon(),'size'=>16]) {{ $p->categoryLabel() }}@if($w = $p->whenLabel($today))<span class="prog-when">{{ $w }}</span>@endif</p>
           <h3 class="prog-h"><a href="{{ route('program.show', $p->slug) }}">{{ $p->title }}</a></h3>
@@ -85,6 +75,13 @@
       </article>
       @endforeach
     </div>
+  </section>
+  @endif
+
+  @if($campaigns->isNotEmpty())
+  <section class="sec" aria-labelledby="camp-h">
+    <div class="sec-h"><div><h2 id="camp-h">Kampanye donasi</h2></div><a class="link-arrow" href="{{ route('infak') }}">Cara berinfak @include('site.partials.icon',['name'=>'arrow','size'=>16])</a></div>
+    @include('site.partials.campaigns')
   </section>
   @endif
 

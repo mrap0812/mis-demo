@@ -547,7 +547,7 @@ a.tt-c:hover b{color:var(--primary);text-decoration:underline}
 .setup-err ul{margin:6px 0 0;padding-left:18px}
 
 /* Program masjid */
-.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--s4)}
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s4)}
 .prog-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s4);padding:var(--s4)}
 .prog-thumb{display:block;border-radius:var(--r-sm);overflow:hidden;background:var(--sunk);aspect-ratio:4/5}
 .prog-thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -603,12 +603,7 @@ a.tt-c:hover b{color:var(--primary);text-decoration:underline}
 @media (max-width:480px){.prog-card{grid-template-columns:88px minmax(0,1fr);gap:var(--s3);padding:var(--s3)}.prog-dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* ---------- 6. Mode gelap & huruf besar ---------- */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141010; --surface:#1B1615; --sunk:#221C1A; --line:#332A27; --line-2:#45392F; --fg:#F2EAE2; --muted:#B5A79B;
-  --primary:#F0827C; --primary-ink:#1A0B0C; --primary-soft:#3A1D1E; --primary-hover:#F49A95; --gold-text:#E8C677; --gold-soft:#3A2E16;
-  --deep:#1E0709; --deep-2:#2A0C0F;
-  --ok:#E8C677; --ok-soft:#3A2E16; --warn:#F0C062; --warn-soft:#3A2D10; --bad:#F2897F; --bad-soft:#3E1C19; --info:#F0A39E; --info-soft:#3A1D1E;
-  --sh-lift:0 10px 28px rgba(0,0,0,.45); color-scheme:dark}}
+/* Tema terang adalah bawaan; mode gelap hanya bila dipilih lewat tombol tema. */
 :root[data-theme="dark"]{
   --bg:#141010; --surface:#1B1615; --sunk:#221C1A; --line:#332A27; --line-2:#45392F; --fg:#F2EAE2; --muted:#B5A79B;
   --primary:#F0827C; --primary-ink:#1A0B0C; --primary-soft:#3A1D1E; --primary-hover:#F49A95; --gold-text:#E8C677; --gold-soft:#3A2E16;
@@ -616,9 +611,7 @@ a.tt-c:hover b{color:var(--primary);text-decoration:underline}
   --ok:#E8C677; --ok-soft:#3A2E16; --warn:#F0C062; --warn-soft:#3A2D10; --bad:#F2897F; --bad-soft:#3E1C19; --info:#F0A39E; --info-soft:#3A1D1E;
   --sh-lift:0 10px 28px rgba(0,0,0,.45); color-scheme:dark}
 :root[data-theme="dark"] .brand .logo{background-image:url("/images/logo-white.png")}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand .logo{background-image:url("/images/logo-white.png")}}
 :root[data-theme="dark"] .prog-items li::before{color:#1A0B0C}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .prog-items li::before{color:#1A0B0C}}
 html.large{font-size:112.5%}
 
 /* ---------- 7. Gerak & cetak ---------- */
@@ -747,3 +740,18 @@ nav.main .navsub > ul{position:absolute;right:0;top:calc(100% + 8px);min-width:2
 .camp-acc small{display:block;color:var(--muted);font-size:var(--fs-2xs)}
 @media (max-width:560px){.ps-table{min-width:0}.ps-table .ps-aux{display:none}.ps-table th,.ps-table td{padding:9px 4px;font-size:var(--fs-xs)}.ps-table .ps-hm{font-size:.6875rem}.ps-table tbody th{white-space:normal}}
 @media print{.ps-table .ps-aux{display:table-cell!important}}
+
+/* ---------- Kartu program tanpa poster (poster tetap di halaman detail) ---------- */
+.prog-card{grid-template-columns:48px minmax(0,1fr);align-items:start;position:relative}
+.prog-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary)}
+.prog-ic[data-cat="sosial"],.prog-ic[data-cat="ekonomi"]{background:var(--gold-soft);color:var(--gold-text)}
+.prog-card h2 a::after,.prog-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.prog-card .prog-cat svg{display:none}
+@media (max-width:480px){.prog-card{grid-template-columns:40px minmax(0,1fr)}.prog-ic{width:40px;height:40px}}
+.camp{display:block;border-top:3px solid var(--primary)}
+.camp + .camp,.camps > .camp:nth-child(even){border-top-color:var(--gold)}
+/* ---------- Kitab yang dikaji: ringkas, judul Arab sebaris ---------- */
+.kitab{grid-template-rows:auto;border-left:3px solid var(--c)}
+.k-band{min-height:0;place-items:start;padding:var(--s3) var(--s4) 0;background:none;border-bottom:0}
+.k-band span{font-size:var(--fs-md);text-align:start;color:color-mix(in srgb,var(--c) 75%,var(--fg))}
+.k-body{padding:var(--s2) var(--s4) var(--s4)}
