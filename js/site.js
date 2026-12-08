@@ -8,7 +8,7 @@
   var th = store('mis-theme'); if (th === 'dark' || th === 'light') root.setAttribute('data-theme', th);
   var bs = $('#btn-size'); if (bs) { bs.setAttribute('aria-pressed', root.classList.contains('large')); bs.addEventListener('click', function () { var on = root.classList.toggle('large'); bs.setAttribute('aria-pressed', on); store('mis-size', on ? '1' : '0'); }); }
   var bt = $('#btn-theme'); if (bt) bt.addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var cur = root.getAttribute('data-theme') || 'light';
     var nx = cur === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', nx); store('mis-theme', nx);
   });
 
