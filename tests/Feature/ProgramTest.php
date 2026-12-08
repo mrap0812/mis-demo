@@ -24,7 +24,7 @@ class ProgramTest extends TestCase
             ->assertSee('Setiap Ahad, 08.00 sampai 11.00 WITA')
             ->assertSee('Hasilnya digunakan untuk operasional masjid')
             ->assertSee('https://wa.me/62811500822', false)
-            ->assertSee('Sumber: Poster resmi Sedekah Sampah');
+            ->assertSee('Sumber: Poster resmi Sedekah Sampah')->assertSee('Pemeriksaan Kebugaran gratis')->assertSee('Usia minimal 18 tahun');
 
         $this->get('/program/bbq')->assertOk()
             ->assertSee('BBQ Iqro')->assertSee('BBQ Tahsin')
