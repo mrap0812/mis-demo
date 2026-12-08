@@ -549,9 +549,6 @@ a.tt-c:hover b{color:var(--primary);text-decoration:underline}
 /* Program masjid */
 .progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s4)}
 .prog-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s4);padding:var(--s4)}
-.prog-thumb{display:block;border-radius:var(--r-sm);overflow:hidden;background:var(--sunk);aspect-ratio:4/5}
-.prog-thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-.prog-ph{display:grid;place-items:center;height:100%;color:var(--primary)}
 .prog-body{display:grid;gap:6px;align-content:start;min-width:0}
 .prog-body h2,.prog-h{font-size:var(--fs-lg);line-height:var(--lh-tight)}
 .prog-body h2 a,.prog-h a{color:var(--fg);text-decoration:none}
@@ -692,8 +689,6 @@ a.chip:hover{background:var(--primary-soft);color:var(--primary)}
 
 /* ===== Kampanye donasi ===== */
 .camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--s4)}
-.camp{grid-template-columns:96px minmax(0,1fr);gap:var(--s4);align-items:start}
-.camp-poster img{width:96px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--line)}
 .camp-body{display:grid;gap:var(--s2);min-width:0}
 .camp h3{font-size:var(--fs-lg)}
 .camp-bar{height:8px;border-radius:var(--pill);background:var(--sunk);overflow:hidden}
@@ -711,7 +706,7 @@ a.chip:hover{background:var(--primary-soft);color:var(--primary)}
 .camp-quote span{font-family:var(--font-body);color:var(--muted);font-size:var(--fs-xs)}
 .camp-acc{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:space-between;padding:var(--s3);border-radius:var(--r-sm);background:var(--sunk);font-size:var(--fs-sm)}
 .camp-acc b{font-variant-numeric:tabular-nums;letter-spacing:.02em}
-@media (max-width:640px){.camp{display:block}.camp-poster{float:left;margin:0 var(--s3) var(--s2) 0}.camp-poster img{width:72px}.camp-body{display:block}.camp-body > * + *{margin-top:var(--s2)}.camp h3{margin-top:2px}.camp-acc,.camp-bar,.camp-nums{clear:both}.camp-nums{grid-template-columns:1fr 1fr}.camp-nums div:last-child{display:none}}
+@media (max-width:640px){.camp-acc,.camp-bar,.camp-nums{clear:both}.camp-nums{grid-template-columns:1fr 1fr}.camp-nums div:last-child{display:none}}
 
 /* ===== Navigasi ringkas: menu "Tentang masjid" ===== */
 nav.main .has-sub{position:relative}
@@ -755,3 +750,4 @@ nav.main .navsub > ul{position:absolute;right:0;top:calc(100% + 8px);min-width:2
 .k-band{min-height:0;place-items:start;padding:var(--s3) var(--s4) 0;background:none;border-bottom:0}
 .k-band span{font-size:var(--fs-md);text-align:start;color:color-mix(in srgb,var(--c) 75%,var(--fg))}
 .k-body{padding:var(--s2) var(--s4) var(--s4)}
+@media (max-width:380px){.brand-t strong{font-size:.9375rem}.tools{gap:0}.tools .ibtn{width:38px}}
