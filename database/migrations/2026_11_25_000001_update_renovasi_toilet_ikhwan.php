@@ -19,7 +19,7 @@ return new class extends Migration
             'quote' => 'Karena setiap kemudahan untuk berwudhu dan bersuci, akan menjadi amal jariyah yang terus mengalir.',
             'quote_ref' => null,
             'poster' => 'kampanye/renovasi-total-toilet-ikhwan.jpg',
-            'poster_alt' => "Poster Renovasi Total Toilet Ikhwan Masjid Imam Syafi'i Banjarmasin: raih pahala jariyah dengan memfasilitasi tempat bersuci. Upgrade renovasi: pondasi dan bangunan baru, 10 pintu toilet, pantry dan optimalisasi dak atas, toilet ramah disabilitas 1 pintu. Donasi melalui QRIS atau rekening BSI yang tertera di poster.",
+            'poster_alt' => "Poster Renovasi Total Toilet Ikhwan Masjid Imam Syafi'i Banjarmasin. Upgrade renovasi: pondasi dan bangunan baru, 10 pintu toilet, pantry dan optimalisasi dak atas, toilet ramah disabilitas 1 pintu. Donasi melalui QRIS atau rekening BSI yang tertera di poster.",
             'source' => 'Sumber: poster resmi Renovasi Total Toilet Ikhwan.',
         ]);
     }
