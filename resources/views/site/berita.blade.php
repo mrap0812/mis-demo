@@ -19,6 +19,7 @@
   @if($type === 'artikel' && $posts->isEmpty() && $q === '')
     <div class="empty-art"><span class="ar-eyebrow" lang="ar">المقالات</span><h3>Belum ada artikel yang terbit</h3><p>Rubrik ini disiapkan untuk tulisan para asatidzah. Setiap artikel melewati peninjauan pengelola dakwah sebelum terbit, lengkap dengan rujukan dalil.</p></div>
   @else
+  <h2 class="sr-only">Daftar tulisan</h2>
   <div class="news-grid compact-m">
     @forelse($posts as $p)
       @include('site.partials.ncard', ['p' => $p, 'sizes' => $loop->first ? '(max-width: 899px) 92vw, 380px' : '(max-width: 899px) 104px, 380px'])

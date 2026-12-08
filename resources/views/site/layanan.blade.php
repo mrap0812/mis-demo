@@ -6,6 +6,7 @@
   @if($services->contains('status', 'menunggu'))
   <p class="callout svc-callout">Syarat, jam, dan petugas sebagian layanan masih menunggu penetapan pengurus. Untuk sementara, tanyakan langsung lewat tombol di tiap kartu.</p>
   @endif
+  <h2 class="sr-only">Daftar layanan</h2>
   <div class="services">
     @forelse($services as $s)
     <article class="svc" id="{{ $s->slug }}">
